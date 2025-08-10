@@ -1,0 +1,152 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['teacher_id'])) {
+    header("Location: teacher_login.php");
+    exit();
+}
+
+include 'db_connection.php';
+
+$teacher_id = $_SESSION['teacher_id'];
+$sql = "SELECT teacher_name FROM add_teacher WHERE teacher_id = '$teacher_id'";
+$result = $conn->query($sql);
+$row = $result->fetch_assoc();
+$teacher_name = $row['teacher_name'];
+
+$conn->close();
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <!-- Your CSS styles here -->
+    <style>
+        /* Your CSS styles here */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            background-color: #f6f6f6;
+            color: #333333;
+        }
+
+        header, nav, footer {
+            background-color: #3498db;
+            color: white;
+            text-align: center;
+            padding: 1em;
+            border-bottom: 2px solid #2980b9;
+        }
+
+        nav {
+            margin-bottom: 10px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            border: 1px solid #030303;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .section-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .section-box {
+            width: 45%;
+            margin: 10px;
+            padding: 20px;
+            border: 1px solid #000000; /* Thin black border */
+            background-color: #ffffff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .section-box:hover {
+            transform: scale(1.05);
+        }
+
+        .section-title {
+            margin-bottom: 10px;
+            font-size: 18px;
+            color: #3498db;
+        }
+
+        .quick-links {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .quick-links a {
+            display: inline-block;
+            margin: 0 10px;
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .quick-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome, <?php echo $teacher_name; ?>!</h1>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Profile</a>
+        <a href="#">Manage Students</a>
+        <a href="#">Manage Subjects</a>
+        <!-- Add more links as needed -->
+    </nav>
+
+    <main>
+        <div class="section-container">
+            <div class="section-box">
+                <h3 class="section-title">Profile</h3>
+                <p>View and update your profile information.</p>
+                <a href="#">Go to Profile</a>
+            </div>
+            <div class="section-box">
+                <h3 class="section-title">Manage Students</h3>
+                <p>Add, remove, and manage your students.</p>
+                <a href="#">Go to Student Management</a>
+            </div>
+            <div class="section-box">
+                <h3 class="section-title">Manage Subjects</h3>
+                <p>Add, remove, and manage subjects for teaching.</p>
+                <a href="#">Go to Subject Management</a>
+            </div>
+            <div class="section-box">
+                <h3 class="section-title">Announcements</h3>
+                <p>Post important updates, deadlines, or announcements for your students.</p>
+                <a href="#">View Announcements</a>
+            </div>
+            <div class="section-box">
+                <h3 class="section-title">Student Performance Analytics</h3>
+                <p>Track and analyze student performance to provide personalized feedback and support.</p>
+                <a href="#">View Analytics</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 LMS. All rights reserved.</p>
+    </footer>
+</body>
+</html>
